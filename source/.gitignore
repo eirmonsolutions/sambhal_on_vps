@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+var/
+uploads-dev/
+*.tsbuildinfo
+.expo/
+expo-env.d.ts
+dist-package/

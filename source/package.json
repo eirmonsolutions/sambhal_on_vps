@@ -1,0 +1,29 @@
+{
+  "name": "sambhal",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Sambhal — elder care platform. Backend API, family app and coordinator app.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "db": "npm run db -w @sambhal/api",
+    "dev": "npm run dev -w @sambhal/api",
+    "build": "npm run build -w @sambhal/types && npm run build -w @sambhal/api",
+    "migrate": "npm run migrate -w @sambhal/api",
+    "seed": "npm run seed -w @sambhal/api",
+    "admin": "npm run admin -w @sambhal/api --",
+    "test": "npm run test -w @sambhal/api",
+    "typecheck": "npm run typecheck -w @sambhal/types && npm run typecheck -w @sambhal/api",
+    "family": "npm run start -w @sambhal/family --",
+    "staff": "npm run start -w @sambhal/staff --",
+    "admin-panel": "npm run start -w @sambhal/admin --",
+    "share": "node scripts/share.mjs",
+    "package": "node scripts/package.mjs",
+    "typecheck:apps": "npm run build -w @sambhal/types && npm run typecheck -w @sambhal/family && npm run typecheck -w @sambhal/staff && npm run typecheck -w @sambhal/admin"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Sambhal Admin",
+    "slug": "sambhal-admin",
+    "version": "0.1.0",
+    "icon": "./assets/icon.png",
+    "scheme": "sambhal-admin",
+    "userInterfaceStyle": "light",
+    "platforms": [
+      "web"
+    ],
+    "web": {
+      "output": "single",
+      "favicon": "./assets/icon.png"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

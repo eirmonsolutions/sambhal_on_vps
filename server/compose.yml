@@ -1,0 +1,65 @@
+# Sambhal on one server, beside whatever else it runs. Guide: DEPLOY-GUIDE.md
+# (docs/deploy-vps.md in the source). Use ./sambhal.sh rather than docker compose directly.
+name: sambhal-live
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sambhal
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?run ./sambhal.sh setup}
+      POSTGRES_DB: sambhal
+    volumes: ["db:/var/lib/postgresql/data"]
+    networks: [private] # no ports: nothing outside this file can reach the database
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U sambhal -d sambhal"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    mem_limit: 512m
+    cpu_shares: 512 # the server's other websites come first when it is busy
+    security_opt: ["no-new-privileges:true"]
+    logging: &logs { driver: json-file, options: { max-size: 10m, max-file: "5" } }
+
+  site:
+    image: sambhal-site:${SITE_TAG:?run ./sambhal.sh setup}
+    pull_policy: never # it comes from the package or a local build, not from a registry
+    restart: unless-stopped
+    init: true
+    # Keep this at one: the emergency timers and sign-in limits live in this process.
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgres://sambhal:${DB_PASSWORD}@db:5432/sambhal
+      DATABASE_SSL: "false" # the connection never leaves this machine's private network
+      JWT_SECRET: ${JWT_SECRET:?run ./sambhal.sh setup}
+      API_PUBLIC_URL: https://${FAMILY_HOST:?}/api
+      SMS_PROVIDER: office
+      STORAGE_PROVIDER: local
+      STORAGE_LOCAL_DIR: /data/photos
+      RUN_JOBS_IN_PROCESS: "true"
+    volumes: ["photos:/data/photos"]
+    networks: [private, web]
+    ports: ["127.0.0.1:${SITE_PORT:-8480}:8080"] # nginx only, never the internet
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 40s
+    mem_limit: 512m
+    cpu_shares: 512
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging: *logs
+
+networks:
+  private: { internal: true }
+  web: {}
+
+volumes:
+  db:
+  photos:

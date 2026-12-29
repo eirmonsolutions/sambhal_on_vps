@@ -1,0 +1,16 @@
+.DS_Store
+**/.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+node_modules/
+dist/
+coverage/
+var/
+*.tsbuildinfo
+.expo/
+expo-env.d.ts
+
+# Built Docker image is ~92 MB; rebuild from source/ instead of committing it.
+server/sambhal-site-*.tar.gz

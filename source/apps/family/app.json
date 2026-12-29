@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Sambhal",
+    "slug": "sambhal-family",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "sambhal",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "app.sambhal.family",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "app.sambhal.family",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/icon.png"
+      }
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/icon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFFFFF",
+          "image": "./assets/logo.png",
+          "imageWidth": 240
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

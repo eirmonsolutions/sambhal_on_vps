@@ -1,0 +1,11 @@
+[Unit]
+Description=Back up the Sambhal database and photos
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/sambhal/sambhal.sh backup
+Nice=15
+IOSchedulingClass=idle

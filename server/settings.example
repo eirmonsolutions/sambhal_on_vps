@@ -1,0 +1,18 @@
+# ./sambhal.sh setup copies this to .env and fills in the empty secrets.
+# .env must never be shared, emailed or committed.
+
+# The version now running. ./sambhal.sh update changes it.
+SITE_TAG=
+
+FAMILY_HOST=family.sambhal.app
+
+# The port nginx passes visitors to. Only this machine can reach it.
+SITE_PORT=8480
+
+DB_PASSWORD=
+JWT_SECRET=
+
+BACKUP_DIR=/var/backups/sambhal
+BACKUP_KEEP_DAYS=14
+# Where copies go off this server, as an rclone address such as  offsite:sambhal-backups
+BACKUP_REMOTE=
